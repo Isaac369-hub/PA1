@@ -5,7 +5,7 @@ package model.entidades;
  * Clase base para todos los usuarios del sistema
  * Demuestra principio de Liskov Substitution (SOLID)
  */
-public abstract class Usuario {
+public class Usuario {
     private String id;
     private String nombre;
     private String email;
@@ -26,7 +26,9 @@ public abstract class Usuario {
     }
     
     // Método abstracto - principio de Open/Closed
-    public abstract void mostrarInformacion();
+    public void mostrarInformacion() {
+    System.out.println("Usuario: " + nombre + " - Rol: " + rol);
+    }
     
     // Getters y Setters (genera estos con tu IDE)
     public String getId() { return id; }
