@@ -42,5 +42,22 @@ public  class FileDataLoader implements IDataLoader {
         // La lógica es similar, pero creando objetos de la clase Vuelo
         return new ArrayList<>(); 
     }
+    @Override
+    public List<Aeropuerto> cargarAeropuertos() {
+        List<Aeropuerto> lista = new ArrayList<>();
+        String rutaAeropuertos = "data/aeropuertos.csv";
     
+        try (BufferedReader br = new BufferedReader(new FileReader(rutaAeropuertos))) {
+            String linea;
+            while ((linea = br.readLine()) != null) {
+            String[] datos = linea.split(",");
+            // Suponiendo que el CSV es: codigo, nombre, ciudad
+            Aeropuerto a = new Aeropuerto(datos[0], datos[1], datos[2]);
+            lista.add(a);
+        }
+    } catch (IOException e) {
+        System.err.println("Error al cargar aeropuertos: " + e.getMessage());
+    }
+    return lista;
+}
 }
