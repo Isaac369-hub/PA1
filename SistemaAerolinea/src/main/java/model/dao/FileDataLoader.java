@@ -9,6 +9,7 @@ import java.io.FileReader;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import model.entidades.Aeropuerto;
 import model.entidades.Usuario;
 
 /**
@@ -52,7 +53,7 @@ public  class FileDataLoader implements IDataLoader {
             while ((linea = br.readLine()) != null) {
             String[] datos = linea.split(",");
             // Suponiendo que el CSV es: codigo, nombre, ciudad
-            Aeropuerto a = new Aeropuerto(datos[0], datos[1], datos[2]);
+            Aeropuerto a = new Aeropuerto(datos[0], datos[1], datos[2], "Ecuador");
             lista.add(a);
         }
     } catch (IOException e) {
